@@ -38,7 +38,7 @@ x-bc-base-image: &bc-base-image mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.22-
 
 services:
   postgresdb:
-    image: postgres:18.3@sha256:52e6ffd11fddd081ae63880b635b2a61c14008c17fc98cdc7ce5472265516dd0
+    image: postgres:18.7@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     container_name: postgres5433
     shm_size: 256mb
     restart: always
@@ -80,7 +80,7 @@ services:
   #   - redis-cache  : volatile (BFF L2 FusionCache backplane + ephemeral cache for other services).
   #                    No persistence; 512 MB allkeys-lru eviction; loss = next request pays miss.
   redis-basket:
-    image: redis:7.4.6@sha256:d7432711a2a5c99c2e9dd0e006061cd274d7cb7a9e77f07ffe2ea99e21244677
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     container_name: redis-basket
     restart: always
     profiles:
@@ -108,7 +108,7 @@ services:
   # email dispatcher delivers via MailKit → SMTP 1025; captured mail is browsable
   # on the web UI (8025) and assertable via its REST API in tests.
   mailpit:
-    image: axllent/mailpit:v1.21@sha256:81370195cd4a0eab9604d17c2617a7525b0486f9365555253b6c5376c6350f1a
+    image: axllent/mailpit:v1.35@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
     container_name: mailpit
     restart: always
     profiles:
@@ -131,7 +131,7 @@ services:
           memory: 64M
 
   redis-cache:
-    image: redis:7.4.6@sha256:d7432711a2a5c99c2e9dd0e006061cd274d7cb7a9e77f07ffe2ea99e21244677
+    image: redis:7.4.12@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     container_name: redis-cache
     restart: always
     profiles:
@@ -190,7 +190,7 @@ services:
           memory: 512M
 
   jaeger:
-    image: jaegertracing/all-in-one:1.74.0@sha256:c87fc1d9b22766284168abb2ac57ac2160dfc26484e4f965ff2dcc6b849b263a
+    image: jaegertracing/all-in-one:1.76.0@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
     container_name: jaeger16686ui4317grpc
     profiles:
       - full
@@ -212,7 +212,7 @@ services:
           memory: 512M
   
   prometheus:
-    image: quay.io/prometheus/prometheus:v3.6.0@sha256:76947e7ef22f8a698fc638f706685909be425dbe09bd7a2cd7aca849f79b5f64
+    image: quay.io/prometheus/prometheus:v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438
     container_name: prometheus9090
     profiles:
       - full
@@ -238,7 +238,7 @@ services:
       - "9090:9090"
 
   grafana:
-    image: grafana/grafana:12.2.0@sha256:74144189b38447facf737dfd0f3906e42e0776212bf575dc3334c3609183adf7
+    image: grafana/grafana:12.4.18@sha256:89a5cff883122647a8e6bedd628d747264cc657c0bdedc04e9e281388bff8dcc
     container_name: grafana3000
     profiles:
       - full
@@ -257,7 +257,7 @@ services:
       - "3000:3000"
 
   otel-collector:
-    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.137.0@sha256:886722fe0f37af9d1fe24d29529253ec59fbf263b3b1df4facaf221373e19d23
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
     container_name: otel-collector
     profiles:
       - full
@@ -288,7 +288,7 @@ services:
       - GOMEMLIMIT=160MiB
   
   kafka:
-    image: confluentinc/cp-kafka:7.5.9
+    image: confluentinc/cp-kafka:7.9.11@sha256:f7a89f291c0e151783240d3a87f1469b0cdbffd32a18330d5a0ecd3efb120305
     container_name: broker
     restart: unless-stopped
     profiles:
@@ -353,7 +353,7 @@ services:
   #   matching the source; governed by docs/bc-design/kafka-dlt-strategy.md.
   kafka-create-topic:
     container_name: kafka-create-topic
-    image: confluentinc/cp-kafka:7.5.9
+    image: confluentinc/cp-kafka:7.9.11@sha256:f7a89f291c0e151783240d3a87f1469b0cdbffd32a18330d5a0ecd3efb120305
     profiles:
       - full
     command: >
@@ -389,7 +389,7 @@ services:
         condition: service_healthy
 
   schema-registry:
-    image: confluentinc/cp-schema-registry:7.5.0
+    image: confluentinc/cp-schema-registry:7.9.11@sha256:559d7ad10d7d7b0ad6bdc1e4a4112e3d818cf3f10db1f3977c8847f82924597e
     container_name: schema-registry
     restart: unless-stopped
     profiles:
@@ -420,7 +420,7 @@ services:
   # init container can run before any producer warmup.
   schema-registry-init:
     container_name: schema-registry-init
-    image: curlimages/curl:8.10.1
+    image: curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
     profiles:
       - full
     depends_on:
@@ -459,7 +459,7 @@ services:
 
   akhq:
     container_name: akhq
-    image: tchiotludo/akhq:0.26.0@sha256:833f9c3c32786e06c858589b2b1655a60caf3ca235c840308ad5754414945dd0
+    image: tchiotludo/akhq:0.29.2@sha256:b7d5937d9a05309ec2fcad2b6f4df6edd5d73af53f2460002be3c87d51cfcc8b
     profiles:
       - full
     depends_on:
@@ -898,7 +898,7 @@ services:
   # shell sees `$db`/`$schema` at run time.
   flyway:
     container_name: flyway
-    image: flyway/flyway:11.16-alpine@sha256:1d1ea82034deeaff5c8e7ed603f7719363367e7601d0479e0ed4e92c0479e6d0
+    image: flyway/flyway:11.20-alpine@sha256:aa01d87052ace414b7fb33ddabbdabb056a1e603a8bb5831dd516176718227e1
     profiles:
       - full
     restart: "no"
@@ -986,7 +986,7 @@ services:
   #   - nginx-cdn     : reverse proxy demonstrating edge-cache semantics (production uses
   #                     Azure Front Door / Azure CDN). Cache: 1g size, 1h inactive (ADR-0017 literal).
   azurite:
-    image: mcr.microsoft.com/azure-storage/azurite:3.31.0
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0@sha256:c26024d62bf4a5b88a40968afd217234c00e1fc9a4790dc6105d1ca7979f6eec
     container_name: azurite
     restart: unless-stopped
     profiles:
@@ -1041,7 +1041,7 @@ services:
     restart: "no"
 
   nginx-cdn:
-    image: nginx:1.27-alpine
+    image: nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     container_name: nginx-cdn
     restart: unless-stopped
     profiles:
@@ -1083,7 +1083,7 @@ services:
 
   # KEYCLOAK IDENTITY PROVIDER
   keycloak:
-    image: quay.io/keycloak/keycloak:26.3.2
+    image: quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
     container_name: keycloak9011
     profiles:
       - full
