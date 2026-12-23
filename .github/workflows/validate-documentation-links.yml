@@ -37,7 +37,7 @@ jobs:
           restore-keys: cache-lychee-
 
       - name: Check broken links
-        uses: lycheeverse/lychee-action@885c65f3dc543b57c898c8099f4e08c8afd178a2 # v2.6.1
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --cache --max-cache-age 1d --verbose --no-progress --exclude-loopback './**/*.md' './**/*.MD' './**/*.html' './**/*.rst'
           fail: true
@@ -47,7 +47,7 @@ jobs:
       - name: Create Issue on Scheduled Run Failure
         # Only create issues from scheduled runs, not from PRs or pushes
         if: failure() && github.event_name == 'schedule'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 #v6.0.0
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
           title: 'Broken links detected in documentation'
           content-filepath: ./lychee/out.md
